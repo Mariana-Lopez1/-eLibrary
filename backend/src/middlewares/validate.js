@@ -5,9 +5,10 @@ function validate(schema) {
     const { error } = schema.validate(req.body, { abortEarly: false });
 
     if (error) {
-      const details = error.details.map((d) => d.message);
-      return next(httpError(400, 'Datos inválidos', details));
+      const message = error.details.map((d) => d.message).join(', ');
+      return next(httpError(400, message));
     }
+
     next();
   };
 }
