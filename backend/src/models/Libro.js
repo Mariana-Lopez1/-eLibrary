@@ -29,7 +29,7 @@ const libroSchema = new mongoose.Schema(
       max: new Date().getFullYear(),
     },
     categoria: {
-      type: mongoose.Schema.Types.ObjectId,
+      type: mongoose.Schema.Types.ObjectId, //Relacion por referencia 
       ref: 'Categoria',
       required: true,
     },
