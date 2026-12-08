@@ -9,8 +9,12 @@ function routerApi(app) {
   router.use('/categorias',categoriasRouter);
   router.use('/libros', librosRouter);
 
-  // aquí se agregan las rutas, por ejemplo:
+  router.use('/auth', authRouter); // registro y login
+
+  router.use(auth);
+  // aquí van las rutas
   // router.use('/auth', authRouter);
+  router.use('/usuarios', usuariosRouter);
 }
 
 module.exports = routerApi;
