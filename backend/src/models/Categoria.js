@@ -20,4 +20,4 @@ const categoriaSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-module.exports = mongoose.model('Categoria', categoriaSchema);
+module.exports = mongoose.model('Categoria', categoriaSchema); 

@@ -1,4 +1,6 @@
 const express = require('express');
+const categoriasRouter = require('./categoriasRouter');
+const librosRouter = require('./librosRouter');
 
 const auth = require('../middlewares/auth');
 const authRouter = require('./authRouter');
@@ -8,6 +10,9 @@ function routerApi(app) {
   const router = express.Router();
   const authRouter = require('./authRouter');
   app.use('/api/v1', router); // ruta principal
+  
+  router.use('/categorias',categoriasRouter);
+  router.use('/libros', librosRouter);
 
   router.use('/auth', authRouter); // registro y login
 
