@@ -1,7 +1,12 @@
 const express = require('express');
 
+const auth = require('../middlewares/auth');
+const authRouter = require('./authRouter');
+const usuariosRouter = require('./usuariosRouter');
+
 function routerApi(app) {
   const router = express.Router();
+  const authRouter = require('./authRouter');
   app.use('/api/v1', router); // ruta principal
 
   router.use('/auth', authRouter); // registro y login
