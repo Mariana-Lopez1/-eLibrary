@@ -3,6 +3,7 @@ const authRouter = require('./authRouter');
 const categoriasRouter = require('./categoriasRouter');
 const librosRouter = require('./librosRouter');
 const usuariosRouter = require('./usuariosRouter');
+const prestamosRouter = require('./prestamosRouter')
 const auth = require ('../middlewares/auth');
 
 function routerApi(app) {
@@ -19,6 +20,7 @@ function routerApi(app) {
   // aquí van las rutas
   // router.use('/auth', authRouter);
   router.use('/usuarios', usuariosRouter);
-}
+  router.use('/prestamos', prestamosRouter);
+} 
 
 module.exports = routerApi;

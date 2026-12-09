@@ -1,6 +1,7 @@
 const bcrypt = require('bcryptjs');
 const httpError = require('../utils/httpError');
 const Usuario = require('../models/Usuario');
+const Prestamo = require('../models/Prestamo');
 
 function escapeRegex(text) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
