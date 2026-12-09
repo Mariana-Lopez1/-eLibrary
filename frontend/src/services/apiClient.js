@@ -16,26 +16,36 @@ export function getToken() {
   }
 }
 
-export async function request(path, { method = 'GET', body } = {}) {
-  const headers = { 'Content-Type': 'application/json' };
+export async function apiClient(path, { method = 'GET', body, params } = {}) {
   const token = getToken();
-  if (token) headers.Authorization = `Bearer ${token}`;
 
-  let response;
+  const limpios = Object.entries(params || {}).filter(([, v]) => v !== '' && v != null);
+  const query = limpios.length ? `?${new URLSearchParams(limpios)}` : '';
+
+  let res;
   try {
-    response = await fetch(`${API_URL}${path}`, {
+    res = await fetch(`${API_URL}${path}${query}`, {
       method,
-      headers,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token && { Authorization: `Bearer ${token}` }),
+      },
       body: body ? JSON.stringify(body) : undefined,
     });
   } catch {
     throw new ApiError(0, 'No se pudo conectar con el servidor');
   }
 
-  const data = await response.json().catch(() => ({}));
+  const json = await res.json().catch(() => ({}));
 
-  if (!response.ok) {
-    throw new ApiError(response.status, data.message || 'Error en la petición', data.details || []);
+  if (!res.ok) {
+    // token vencido o inválido: avisa para cerrar la sesión
+    if (res.status === 401 && token) window.dispatchEvent(new Event('auth:expired'));
+    throw new ApiError(res.status, json.message || 'Error inesperado', json.details || []);
   }
-  return data;
+
+  return json;
 }
+
+// Alias para los servicios de libros y categorías
+export const request = apiClient;
