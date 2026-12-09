@@ -49,3 +49,22 @@ body {
   .container { padding: 0.75rem; }
   .navbar { flex-direction: column; align-items: flex-start; }
 }
+.filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+.filtros input, .filtros select { padding: 0.5rem; border: 1px solid var(--color-borde); border-radius: 6px; font-size: 1rem; }
+.filtros input { flex: 1; min-width: 200px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+.card { background: white; border: 1px solid var(--color-borde); border-radius: 8px; padding: 1rem; }
+.card h3 { margin: 0 0 0.25rem; }
+.card p { margin: 0.25rem 0; }
+.muted { color: #5b6673; font-size: 0.9rem; }
+
+.badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.85rem; }
+.badge.ok { background: #dff3e4; color: #1d6b32; }
+.badge.no { background: #fbe0e0; color: #9b1c1c; }
+
+.estado { text-align: center; padding: 1.5rem 0; }
+.estado.error { color: #9b1c1c; font-weight: bold; }
+
+.pagination { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
