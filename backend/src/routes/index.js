@@ -21,6 +21,6 @@ function routerApi(app) {
   // router.use('/auth', authRouter);
   router.use('/usuarios', usuariosRouter);
   router.use('/prestamos', prestamosRouter);
-}
+} 
 
 module.exports = routerApi;
