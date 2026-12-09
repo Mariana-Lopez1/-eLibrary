@@ -8,8 +8,16 @@ export class ApiError extends Error {
   }
 }
 
+export function getToken() {
+  try {
+    return localStorage.getItem('token');
+  } catch {
+    return null;
+  }
+}
+
 export async function apiClient(path, { method = 'GET', body, params } = {}) {
-  const token = localStorage.getItem('token');
+  const token = getToken();
 
   const limpios = Object.entries(params || {}).filter(([, v]) => v !== '' && v != null);
   const query = limpios.length ? `?${new URLSearchParams(limpios)}` : '';
@@ -38,3 +46,6 @@ export async function apiClient(path, { method = 'GET', body, params } = {}) {
 
   return json;
 }
+
+// Alias para los servicios de libros y categorías
+export const request = apiClient;
