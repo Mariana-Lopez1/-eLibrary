@@ -96,7 +96,7 @@ button:disabled {
   background: #9b1c1c;
 }
 
-/* HOME */
+/* ========== HOME / HERO ========== */
 .hero {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
@@ -138,7 +138,6 @@ button:disabled {
   background: var(--cafe-oscuro);
 }
 
-/* Resumen (tarjetas con números) */
 .resumen {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -167,75 +166,7 @@ button:disabled {
   font-size: 0.9rem;
 }
 
-/* LOGIN / REGISTRO  */
-.auth-page {
-  display: flex;
-  justify-content: center;
-  padding: 2rem 1rem;
-}
-
-.auth-card {
-  width: 100%;
-  max-width: 400px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding: 1.5rem;
-  background: var(--crema-claro);
-  border: 1px solid var(--color-borde);
-  border-radius: 8px;
-}
-
-.auth-card button {
-  padding: 0.6rem;
-  font-size: 1rem;
-  cursor: pointer;
-}
-
-/* Login / registro con imagen a un lado */
-.auth-split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: calc(100vh - 70px); /* resta la altura del navbar */
-}
-
-.auth-imagen {
-  display: flex;
-  align-items: flex-end;
-  padding: 2rem;
-  background-color: var(--cafe-oscuro);
-  background-image:
-    linear-gradient(to top, rgba(74, 45, 11, 0.85), rgba(74, 45, 11, 0.2)),
-    url('/login-libros.jpg');
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  color: var(--crema-claro);
-}
-
-.auth-imagen-texto h2 {
-  font-size: 2rem;
-  margin: 0 0 0.5rem;
-}
-
-.auth-imagen-texto p {
-  font-style: italic;
-  opacity: 0.9;
-}
-
-.auth-lado-form {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem 1rem;
-}
-
-.auth-lado-form .auth-card {
-  box-shadow: 0 10px 30px rgba(74, 45, 11, 0.1);
-}
-
-/*  FORMULARIOS  */
+/* ========== FORMULARIOS ========== */
 .form-field {
   display: flex;
   flex-direction: column;
@@ -315,12 +246,48 @@ select:focus {
   border-color: var(--cafe);
 }
 
-/* PRÉSTAMOS */
+/* ========== PÁGINAS Y BARRAS DE HERRAMIENTAS ========== */
+.page {
+  width: 94%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 1.75rem 0;
+}
 
-/* Encabezado */
+.page .page {
+  width: 100%;
+  padding: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
 .toolbar h1 {
   margin: 0;
   font-size: 2rem;
+}
+
+.toolbar p.muted {
+  margin: 0.25rem 0 0;
+}
+
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.toolbar-actions input,
+.toolbar-actions select {
+  padding: 0.5rem;
+  font-size: 1rem;
 }
 
 .toolbar-actions select {
@@ -332,19 +299,54 @@ select:focus {
   cursor: pointer;
 }
 
-/* Tabla dentro de una tarjeta */
+.toolbar-actions input[type="search"] {
+  min-width: 280px;
+  padding: 0.55rem 1rem 0.55rem 2.6rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%236b4311' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 0.9rem center / 1.1rem;
+}
+
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.acciones {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.detail h2 {
+  margin: 0.75rem 0 0;
+  font-size: 1.1rem;
+}
+
+/* ========== TABLAS (PRÉSTAMOS Y USUARIOS) ========== */
 .table-wrap {
+  overflow-x: auto;
   background: white;
   border: 1px solid var(--color-borde);
   border-radius: 16px;
   box-shadow: 0 6px 16px rgba(74, 45, 11, 0.08);
 }
 
-.table-wrap .table {
+.table {
+  width: 100%;
+  border-collapse: collapse;
   background: white;
 }
 
 .table th {
+  background: var(--cafe);
+  color: var(--crema-claro);
+  text-align: left;
   padding: 0.9rem 1rem;
   font-size: 0.9rem;
   white-space: nowrap;
@@ -352,14 +354,267 @@ select:focus {
 
 .table td {
   padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--color-borde);
   vertical-align: middle;
+}
+
+.table td:first-child {
+  font-weight: 600;
 }
 
 .table tbody tr:last-child td {
   border-bottom: none;
 }
 
-/* Estados: etiqueta suave con puntito */
+.table tr:hover td {
+  background: #efe4d3;
+}
+
+.table td.row-actions {
+  display: table-cell;
+  white-space: nowrap;
+}
+
+.row-actions a,
+.row-actions button {
+  display: inline-block;
+  margin-right: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cafe-oscuro);
+  font-size: 0.85rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.row-actions a:hover {
+  background: var(--crema);
+}
+
+.row-actions button:not(.danger) {
+  background: var(--verde);
+  border-color: var(--verde);
+  color: var(--crema-claro);
+}
+
+.row-actions button:not(.danger):hover {
+  background: #2b453a;
+}
+
+.row-actions button.danger {
+  background: transparent;
+  border-color: #e2b9b9;
+  color: #9b1c1c;
+}
+
+.row-actions button.danger:hover {
+  background: #fbe0e0;
+}
+
+.danger {
+  background: #b00020;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+}
+
+/* ========== FILTROS Y CATÁLOGO 3 COLUMNAS ========== */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.filtros input,
+.filtros select {
+  padding: 0.5rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.filtros input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--color-borde);
+  border-radius: 14px;
+  padding: 1.15rem;
+}
+
+.card h3 {
+  margin: 0 0 0.25rem;
+}
+
+.card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card h3 a:hover {
+  text-decoration: underline;
+}
+
+.card p {
+  margin: 0.25rem 0;
+}
+
+.muted {
+  color: #5b6673;
+  font-size: 0.9rem;
+}
+
+.libro-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+  background: #fcf9f3;
+  box-shadow: 0 4px 14px rgba(74, 45, 11, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.libro-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(74, 45, 11, 0.12);
+}
+
+.portada {
+  width: 106px;
+  height: 154px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+  background: var(--crema);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+}
+
+.portada-vacia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  color: var(--cafe);
+  background: linear-gradient(135deg, #efe4d3, #e2d1b7);
+  border: 1px dashed var(--color-borde);
+}
+
+.libro-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.libro-info h3 {
+  font-size: 1.12rem;
+  line-height: 1.25;
+  margin: 0 0 0.2rem;
+  color: var(--texto);
+}
+
+.libro-info p {
+  margin: 0.12rem 0;
+  font-size: 0.88rem;
+  color: #5a4d41;
+}
+
+.barra {
+  height: 6px;
+  background: #e5dfd5;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0.2rem 0 0.3rem;
+}
+
+.barra-relleno {
+  height: 100%;
+  background: #2f8f4e;
+  border-radius: 999px;
+}
+
+.barra-relleno.vacio {
+  background: #9b1c1c;
+}
+
+.acciones-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+}
+
+.btn-mini {
+  padding: 0.3rem 0.72rem;
+  background: white;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--texto);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn-mini:hover {
+  background: var(--crema);
+}
+
+.portada-preview {
+  width: 120px;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.portada-detalle {
+  width: 180px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* ========== BADGES ========== */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.badge.categoria {
+  align-self: flex-start;
+  margin: 0.45rem 0 0.55rem;
+  padding: 0.22rem 0.7rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: #dff0e6;
+  color: var(--verde);
+}
+
+.badge.ok {
+  background: #dff3e4;
+  color: #1d6b32;
+}
+
+.badge.no {
+  background: #fbe0e0;
+  color: #9b1c1c;
+}
+
 .badge-activo,
 .badge-vencido,
 .badge-devuelto {
@@ -396,98 +651,50 @@ select:focus {
   color: #455a64;
 }
 
-/* Acciones de cada fila (arregla que la celda se rompa por el flex) */
-.table td.row-actions {
-  display: table-cell;
-  white-space: nowrap;
+/* ========== ESTADOS Y PAGINACIÓN ========== */
+.estado {
+  text-align: center;
+  padding: 1.5rem 0;
 }
 
-.row-actions a,
-.row-actions button {
-  display: inline-block;
-  margin-right: 0.4rem;
-  padding: 0.35rem 0.85rem;
-  border: 1px solid var(--color-borde);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--cafe-oscuro);
-  font-size: 0.85rem;
-  line-height: 1.2;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.row-actions a:hover {
-  background: var(--crema);
-}
-
-/* Botón principal de la fila (Devolver / Editar) */
-.row-actions button:not(.danger) {
-  background: var(--verde);
-  border-color: var(--verde);
-  color: var(--crema-claro);
-}
-
-.row-actions button:not(.danger):hover {
-  background: #2b453a;
-}
-
-/* Eliminar */
-.row-actions button.danger {
-  background: transparent;
-  border-color: #e2b9b9;
+.estado.error {
   color: #9b1c1c;
+  font-weight: bold;
 }
 
-.row-actions button.danger:hover {
-  background: #fbe0e0;
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
 }
 
-/* Paginación */
 .pagination button {
   border: 1px solid var(--color-borde);
   border-radius: 999px;
   background: white;
   color: var(--cafe-oscuro);
   padding: 0.4rem 1rem;
+  cursor: pointer;
 }
 
 .pagination button:not(:disabled):hover {
   background: var(--crema);
 }
 
-
-/*  USUARIOS  */
-
-/* Subtítulo debajo del título (con el conteo de usuarios) */
-.toolbar p.muted {
-  margin: 0.25rem 0 0;
-}
-
-/* Buscador con lupa */
-.toolbar-actions input[type="search"] {
-  min-width: 280px;
-  padding: 0.55rem 1rem 0.55rem 2.6rem;
-  border: 1px solid var(--color-borde);
-  border-radius: 999px;
-  -webkit-appearance: none;
-  appearance: none;
-  background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%236b4311' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 0.9rem center / 1.1rem;
-}
-
-/* El nombre (primera columna) un poco más marcado */
-.table td:first-child {
-  font-weight: 600;
-}
-
-/* FORMULARIO DE NUEVO PRÉSTAMO */
+/* ========== TARJETAS DE FORMULARIOS INTERNOS ========== */
 .page > .auth-card {
   max-width: 520px;
   margin: 0;
   padding: 1.75rem;
   background: white;
+  border: 1px solid var(--color-borde);
   border-radius: 16px;
   box-shadow: 0 6px 16px rgba(74, 45, 11, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .page > .auth-card h1 {
@@ -759,6 +966,7 @@ select:focus {
 /* LOGIN / REGISTRO  */
 
 /* ---------- Estructura: imagen a la izquierda, formulario a la derecha ---------- */
+/* ========== LOGIN / REGISTRO SPLIT ========== */
 main.auth-page {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -767,7 +975,6 @@ main.auth-page {
   background: var(--crema-claro);
 }
 
-/* Panel izquierdo (foto + título "eLibrary") */
 main.auth-page::before {
   content: "eLibrary";
   grid-column: 1;
@@ -792,7 +999,6 @@ main.auth-page::before {
   background-size: 5rem auto, cover, cover;
 }
 
-/* Subtítulo del panel izquierdo (queda justo debajo de "eLibrary") */
 main.auth-page::after {
   content: "Sistema de Gestión de Biblioteca Escolar\A Preservando la lectura, facilitando el conocimiento.";
   white-space: pre-line;
@@ -800,7 +1006,7 @@ main.auth-page::after {
   grid-row: 1;
   align-self: center;
   justify-self: center;
-  transform: translateY(1.7rem); /* sube o baja este valor si se encima con el título */
+  transform: translateY(1.7rem);
   max-width: 85%;
   text-align: center;
   font-family: Georgia, 'Times New Roman', serif;
@@ -810,8 +1016,8 @@ main.auth-page::after {
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
 }
 
-/* Tarjeta del formulario  */
 main.auth-page .auth-card {
+  width: 100%;
   grid-column: 2;
   grid-row: 1;
   align-self: center;
@@ -819,6 +1025,8 @@ main.auth-page .auth-card {
   max-width: 460px;
   margin: 2rem 1.5rem;
   padding: 2.25rem 2rem;
+  display: flex;
+  flex-direction: column;
   gap: 1.1rem;
   background: var(--crema-claro);
   border: 1px solid var(--color-borde);
@@ -826,7 +1034,6 @@ main.auth-page .auth-card {
   box-shadow: 0 14px 40px rgba(74, 45, 11, 0.15);
 }
 
-/* Logo pequeño arriba de la tarjeta */
 main.auth-page .auth-card::before {
   content: "eLibrary";
   align-self: center;
@@ -847,7 +1054,6 @@ main.auth-page .auth-card h1 {
   line-height: 1.15;
 }
 
-/* Frase debajo del título */
 main.auth-page .auth-card h1::after {
   content: "Ingresa tus credenciales para acceder al sistema bibliotecario";
   display: block;
@@ -859,12 +1065,10 @@ main.auth-page .auth-card h1::after {
   color: #5b6673;
 }
 
-/* Texto distinto si es el registro (detecta el campo "nombre") */
 main.auth-page:has(input[name="nombre"]) .auth-card h1::after {
   content: "Crea tu cuenta para consultar y pedir libros prestados";
 }
 
-/* ---------- Campos ---------- */
 main.auth-page .auth-card .form-field {
   gap: 0.4rem;
   font-size: 0.9rem;
@@ -882,7 +1086,6 @@ main.auth-page .auth-card select {
   color: var(--texto);
 }
 
-/* Íconos dentro de los inputs */
 main.auth-page .auth-card input[type="email"],
 main.auth-page .auth-card input[type="password"] {
   padding-left: 2.7rem;
@@ -899,7 +1102,6 @@ main.auth-page .auth-card input[type="password"] {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%236b4311' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E");
 }
 
-/* ---------- Botón y texto de abajo ---------- */
 main.auth-page .auth-card button[type="submit"] {
   width: 100%;
   margin-top: 0.4rem;
@@ -927,12 +1129,11 @@ main.auth-page .auth-card p a {
   font-weight: 600;
 }
 
-/* Los mensajes de error conservan su caja */
 main.auth-page .auth-card p.form-error {
   text-align: left;
 }
 
-/*  FOOTER  */
+/* ========== FOOTER ========== */
 #root {
   min-height: 100vh;
   display: flex;
@@ -966,15 +1167,26 @@ main {
   opacity: 0.6;
 }
 
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1050px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
-/* ========== RESPONSIVE (siempre al final) ========== */
 @media (max-width: 800px) {
-  .auth-split {
+  main.auth-page {
     grid-template-columns: 1fr;
   }
 
-  .auth-imagen {
+  main.auth-page::before,
+  main.auth-page::after {
     display: none;
+  }
+
+  main.auth-page .auth-card {
+    grid-column: 1;
+    margin: 2rem 1rem;
   }
 }
 
@@ -994,11 +1206,13 @@ main {
   }
 }
 
-@media (max-width: 600px) {
-  .container {
-    padding: 0.75rem;
+@media (max-width: 680px) {
+  .grid {
+    grid-template-columns: 1fr;
   }
+}
 
+@media (max-width: 600px) {
   .navbar {
     flex-direction: column;
     align-items: flex-start;
@@ -1008,28 +1222,186 @@ main {
     flex-direction: column;
     align-items: stretch;
   }
-}
 
-/*  */
-@media (max-width: 800px) {
-  main.auth-page {
-    grid-template-columns: 1fr;
-  }
-
-  main.auth-page::before,
-  main.auth-page::after {
-    display: none;
-  }
-
-  main.auth-page .auth-card {
-    grid-column: 1;
-    margin: 2rem 1rem;
-  }
-}
-
-@media (max-width: 600px) {
   .toolbar-actions input[type="search"] {
     min-width: 0;
     flex: 1;
+  }
+}
+/* ========== FORMULARIOS EN TARJETA (LIBRO Y CATEGORÍA) ========== */
+.form-page {
+  max-width: 760px;
+}
+
+.form-page h1 {
+  margin: 0.5rem 0 1.25rem;
+  font-size: 2rem;
+}
+
+.formulario.formulario-tarjeta {
+  max-width: none;
+  margin-top: 0;
+  padding: 1.75rem;
+  background: white;
+  border: 1px solid var(--color-borde);
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(74, 45, 11, 0.08);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem 1.25rem;
+}
+
+/* Campos de ancho completo: título, autor, categoría, imagen, vista previa, errores y botones */
+.formulario-tarjeta .campo:nth-child(1),
+.formulario-tarjeta .campo:nth-child(2),
+.formulario-tarjeta .campo:nth-child(5),
+.formulario-tarjeta .campo:nth-child(8),
+.formulario-tarjeta .error-api,
+.formulario-tarjeta .form-acciones {
+  grid-column: 1 / -1;
+}
+
+.formulario-tarjeta .portada-preview {
+  grid-column: 1 / -1;
+  justify-self: start;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+}
+
+.formulario-tarjeta .campo label {
+  font-size: 0.9rem;
+  color: var(--cafe-oscuro);
+}
+
+.formulario-tarjeta .campo input,
+.formulario-tarjeta .campo select {
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  background: var(--crema-claro);
+  color: var(--texto);
+}
+
+.formulario-tarjeta .campo input:focus,
+.formulario-tarjeta .campo select:focus {
+  background: white;
+}
+
+.form-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+/* Botón de cápsula para Cancelar y Volver (sin morado ni subrayado) */
+.btn-cancelar,
+a.btn-cancelar:visited {
+  background: white;
+  color: var(--cafe-oscuro);
+  border: 1px solid var(--color-borde);
+  text-decoration: none;
+}
+
+.btn-cancelar:hover {
+  background: var(--crema);
+}
+
+@media (max-width: 600px) {
+  .formulario.formulario-tarjeta {
+    grid-template-columns: 1fr;
+    padding: 1.25rem;
+  }
+}
+
+/* ========== DETALLE DE LIBRO ========== */
+.detalle-page {
+  max-width: 900px;
+}
+
+.detalle-card {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  margin-top: 1.25rem;
+  padding: 2rem;
+  background: white;
+  border: 1px solid var(--color-borde);
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(74, 45, 11, 0.08);
+}
+
+.portada-detalle {
+  flex-shrink: 0;
+  width: 200px;
+  height: 290px;
+}
+
+.portada-detalle .portada {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+.detalle-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.detalle-info h1 {
+  margin: 0.25rem 0 0;
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+.detalle-autor {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 1.1rem;
+  color: #5a4d41;
+}
+
+.detalle-datos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0 1rem;
+  padding: 1rem;
+  background: var(--crema-claro);
+  border: 1px solid var(--color-borde);
+  border-radius: 12px;
+}
+
+.detalle-datos dt {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #5b6673;
+}
+
+.detalle-datos dd {
+  margin: 0.2rem 0 0;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+@media (max-width: 700px) {
+  .detalle-card {
+    flex-direction: column;
+    align-items: center;
+    padding: 1.25rem;
+  }
+
+  .detalle-info {
+    width: 100%;
+  }
+
+  .detalle-datos {
+    grid-template-columns: 1fr;
   }
 }

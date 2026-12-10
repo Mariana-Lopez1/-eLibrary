@@ -56,6 +56,32 @@ const prestamos = [
   ['El principito', 0, -15, -1, -3], // ya devuelto
   ['Fahrenheit 451', 1, -4, 3, null],
 ];
+// ISBN reales, solo para buscar la portada en Open Library
+const portadas = {
+  'Cien años de soledad': '9780060883287',
+  'El amor en los tiempos del cólera': '9780307389732',
+  'Pedro Páramo': '9780802133908',
+  'La casa de los espíritus': '9781501117015',
+  'Don Quijote de la Mancha': '9780060934347',
+  'Fundación': '9780553293357',
+  'Dune': '9780441013593',
+  '1984': '9780451524935',
+  'Fahrenheit 451': '9781451673319',
+  'Sapiens': '9780062316097',
+  'Armas, gérmenes y acero': '9780393317558',
+  'El laberinto de la soledad': '9780802150424',
+  'Breve historia del tiempo': '9780553380163',
+  'Código limpio': '9780132350884',
+  'Cosmos': '9780345539434',
+  'El principito': '9780156012195',
+  'Matilda': '9780142410370',
+  'Harry Potter y la piedra filosofal': '9780590353427',
+};
+
+const urlPortada = (titulo) =>
+  portadas[titulo]
+    ? `https://covers.openlibrary.org/b/isbn/${portadas[titulo]}-L.jpg?default=false`
+    : '';
 
 async function seed() {
   await mongoose.connect(process.env.MONGODB_URI);
@@ -81,6 +107,7 @@ async function seed() {
     categoria: idPorNombre[categoria],
     ejemplaresTotales: totales,
     ejemplaresDisponibles: disponibles,
+    imagen: urlPortada(titulo),
   }));
   const librosCreados = await Libro.insertMany(documentos);
 

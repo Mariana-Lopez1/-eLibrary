@@ -33,6 +33,11 @@ const libroSchema = new mongoose.Schema(
       ref: 'Categoria',
       required: true,
     },
+        imagen: {
+      type: String,
+      trim: true,
+      default: '',
+    },
     ejemplaresTotales: {
       type: Number,
       required: true,

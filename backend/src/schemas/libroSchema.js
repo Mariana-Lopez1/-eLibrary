@@ -1,4 +1,4 @@
-const Joi = require ('joi');
+const Joi = require('joi');
 
 const anioActual = new Date().getFullYear();
 
@@ -14,6 +14,11 @@ const anio = Joi.number().integer().min(1000).max(anioActual);
 const categoria = Joi.string().hex().length(24);
 const ejemplaresTotales = Joi.number().integer().min(1);
 const ejemplaresDisponibles = Joi.number().integer().min(0);
+const imagen = Joi.string()
+  .trim()
+  .uri({ scheme: ['http', 'https'] })
+  .allow('')
+  .messages({ 'string.uri': 'La imagen debe ser una URL válida (http o https)' });
 
 const createLibroSchema = Joi.object({
   titulo: titulo.required(),
@@ -25,6 +30,7 @@ const createLibroSchema = Joi.object({
   ejemplaresDisponibles: ejemplaresDisponibles
     .max(Joi.ref('ejemplaresTotales'))
     .required(),
+  imagen,
 });
 
 const updateLibroSchema = Joi.object({
@@ -35,6 +41,7 @@ const updateLibroSchema = Joi.object({
   categoria,
   ejemplaresTotales,
   ejemplaresDisponibles,
+  imagen,
 }).min(1);
 
 module.exports = { createLibroSchema, updateLibroSchema };
