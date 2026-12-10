@@ -519,7 +519,6 @@ select:focus {
   padding: 1.5rem 2rem;
 }
 
-/* Evita el doble margen*/
 .page .page {
   padding: 0;
 }

@@ -4,6 +4,12 @@ const httpError = require('../utils/httpError');
 const Usuario = require('../models/Usuario');
 const Prestamo = require('../models/Prestamo');
 
+function validarId(id) {
+  if (!mongoose.isValidObjectId(id)) {
+    throw httpError(400, 'El id no tiene un formato válido');
+  }
+} 
+
 function escapeRegex(text) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
@@ -33,7 +39,7 @@ class UsuariosService {
 
   async findOne(id) {
     validarId(id);
-    
+
     const usuario = await Usuario.findById(id);
     if (!usuario) throw httpError(404, 'Usuario no encontrado');
     return usuario;
