@@ -18,8 +18,10 @@ export default function Navbar() {
           <>
             <NavLink to="/">Inicio</NavLink>
             <NavLink to="/libros">Libros</NavLink>
-            <span className="navbar-usuario">Hola, {usuario.nombre}</span>
-            <button className="btn-salir" onClick={cerrarSesion}>Cerrar sesión</button>
+            <NavLink to="/prestamos">Préstamos</NavLink>
+            <NavLink to="/usuarios">Usuarios</NavLink>
+            <span>Hola, {usuario.nombre}</span>
+            <button onClick={cerrarSesion}>Cerrar sesión</button>
           </>
         ) : (
           <>
