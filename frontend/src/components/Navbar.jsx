@@ -1,5 +1,5 @@
-import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/useAuth';
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/useAuth";
 
 export default function Navbar() {
   const { usuario, logout } = useAuth();
@@ -7,7 +7,7 @@ export default function Navbar() {
 
   const cerrarSesion = () => {
     logout();
-    navigate('/login');
+    navigate("/login");
   };
 
   return (
