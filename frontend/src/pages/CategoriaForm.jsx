@@ -63,11 +63,10 @@ export default function CategoriaForm() {
   if (errorCarga) return <ErrorMessage mensaje={errorCarga} />;
 
   return (
-    <section>
-      <Link to="/categorias">← Cancelar</Link>
+    <section className="page form-page">
       <h1>{editando ? 'Editar categoría' : 'Nueva categoría'}</h1>
 
-      <form className="formulario" onSubmit={handleSubmit} noValidate>
+      <form className="formulario formulario-tarjeta" onSubmit={handleSubmit} noValidate>
         <FormField label="Nombre" name="nombre" value={valores.nombre} onChange={handleChange} error={errores.nombre} />
         <FormField label="Descripción" name="descripcion" value={valores.descripcion} onChange={handleChange} error={errores.descripcion} />
 
@@ -84,9 +83,14 @@ export default function CategoriaForm() {
           </div>
         )}
 
-        <button type="submit" className="btn" disabled={guardando}>
-          {guardando ? 'Guardando...' : editando ? 'Guardar cambios' : 'Crear categoría'}
-        </button>
+        <div className="form-acciones">
+          <button type="submit" className="btn" disabled={guardando}>
+            {guardando ? 'Guardando...' : editando ? 'Guardar cambios' : 'Crear categoría'}
+          </button>
+          <Link to="/categorias" className="btn btn-cancelar">
+            Cancelar
+          </Link>
+        </div>
       </form>
     </section>
   );

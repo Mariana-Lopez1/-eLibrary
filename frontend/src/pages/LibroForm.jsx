@@ -119,11 +119,10 @@ export default function LibroForm() {
   if (errorCarga) return <ErrorMessage mensaje={errorCarga} />;
 
   return (
-    <section>
-      <Link to={editando ? `/libros/${id}` : '/libros'}>← Cancelar</Link>
+    <section className="page form-page">
       <h1>{editando ? 'Editar libro' : 'Nuevo libro'}</h1>
 
-      <form className="formulario" onSubmit={handleSubmit} noValidate>
+      <form className="formulario formulario-tarjeta" onSubmit={handleSubmit} noValidate>
         <FormField label="Título" name="titulo" value={valores.titulo} onChange={handleChange} error={errores.titulo} />
         <FormField label="Autor" name="autor" value={valores.autor} onChange={handleChange} error={errores.autor} />
         <FormField label="ISBN" name="isbn" value={valores.isbn} onChange={handleChange} error={errores.isbn} />
@@ -185,9 +184,14 @@ export default function LibroForm() {
           </div>
         )}
 
-        <button type="submit" className="btn" disabled={guardando}>
-          {guardando ? 'Guardando...' : editando ? 'Guardar cambios' : 'Crear libro'}
-        </button>
+        <div className="form-acciones">
+          <button type="submit" className="btn" disabled={guardando}>
+            {guardando ? 'Guardando...' : editando ? 'Guardar cambios' : 'Crear libro'}
+          </button>
+          <Link to={editando ? `/libros/${id}` : '/libros'} className="btn btn-cancelar">
+            Cancelar
+          </Link>
+        </div>
       </form>
     </section>
   );
