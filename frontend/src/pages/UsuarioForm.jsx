@@ -90,7 +90,7 @@ export default function UsuarioForm() {
           <input type="password" name="password" value={form.password} onChange={handleChange} />
           {errores.password && <span className="field-error">{errores.password}</span>}
         </label>
-
+ 
         <button type="submit" disabled={enviando}>
           {enviando ? 'Guardando...' : 'Guardar'}
         </button>
