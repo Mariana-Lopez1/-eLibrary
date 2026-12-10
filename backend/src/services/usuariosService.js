@@ -66,6 +66,11 @@ class UsuariosService {
   }
 
   async delete(id) {
+    const enUso = await Prestamo.exists({ usuario: id });
+    if (enUso) {
+      throw httpError(409, 'No se puede eliminar el usuario porque tiene préstamos registrados');
+    }
+    
     const usuario = await Usuario.findByIdAndDelete(id);
     if (!usuario) throw httpError(404, 'Usuario no encontrado');
     return usuario;
