@@ -1,4 +1,4 @@
-import { apiClient } from './apiCliente'; 
+import { apiClient } from './apiClient'; 
 export const listar = (params) => apiClient('/prestamos', { params }); 
 export async function obtener(id) {
   return (await apiClient(`/prestamos/${id}`)).data;

@@ -19,7 +19,9 @@ export default function Navbar() {
         <NavLink to="/libros">Libros</NavLink>
         {usuario ? (
           <>
-            <button onClick={cerrarSesion}>Cerrar sesión</button>
+          <NavLink to="/prestamos">Préstamos</NavLink>
+          <NavLink to="/usuarios">Usuarios</NavLink>
+          <button onClick={cerrarSesion}>Cerrar sesión</button>
           </>
         ) : (
           <>
