@@ -44,12 +44,7 @@ export default function Usuarios() {
     return (
         <main className="page">
             <div className="toolbar">
-                <div>
-                    <h1>Usuarios</h1>
-                    <p className="muted">
-                        Usuarios registrados {resultado?.total ?? usuarios.length} usuarios
-                    </p>
-                </div>
+                <h1>Usuarios</h1>
                 <div className="toolbar-actions">
                     <input
                         type="search"
