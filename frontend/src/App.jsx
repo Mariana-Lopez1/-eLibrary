@@ -5,6 +5,11 @@ import NotFound from './pages/NotFound.jsx';
 import Libros from './pages/Libro.jsx';
 import Login from './pages/Login';
 import Registro from './pages/Registro';
+import Prestamos from './pages/Prestamos';
+import PrestamoForm from './pages/PrestamoForm';
+import PrestamoDetalle from './pages/PrestamoDetalle';
+import Usuarios from './pages/Usuarios';
+import UsuarioForm from './pages/UsuarioForm';
 
 export default function App() {
   return (
@@ -15,6 +20,12 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="*" element={<NotFound />} />
         <Route path="/libros" element={<Libros />} />
+        <Route path="/prestamos" element={<Prestamos />} />
+        <Route path="/prestamos/nuevo" element={<PrestamoForm />} />
+        <Route path="/prestamos/:id" element={<PrestamoDetalle />} />
+        <Route path="/usuarios" element={<Usuarios />} />
+        <Route path="/usuarios/nuevo" element={<UsuarioForm />} />
+        <Route path="/usuarios/:id/editar" element={<UsuarioForm />} />
       </Route>
     </Routes>
   );
