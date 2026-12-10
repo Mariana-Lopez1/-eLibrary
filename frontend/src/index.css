@@ -792,12 +792,12 @@ main.auth-page::before {
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
   background-color: var(--cafe-oscuro);
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 24 24' fill='%23f6ead2' stroke='%23c9a063' stroke-width='1.2' stroke-linejoin='round'%3E%3Cpath d='M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z'/%3E%3Cpath d='M12 6v14'/%3E%3C/svg%3E"),
+    url('/img/logo-libro-claro.png'),
     linear-gradient(rgba(35, 22, 8, 0.55), rgba(35, 22, 8, 0.72)),
     url('/img/login-libros.jpg');
   background-repeat: no-repeat;
-  background-position: center calc(50% - 8.8rem), center, center;
-  background-size: 4.5rem, cover, cover;
+  background-position: center calc(50% - 8.3rem), center, center;
+  background-size: 5rem auto, cover, cover;
 }
 
 /* Subtítulo del panel izquierdo (queda justo debajo de "eLibrary") */
@@ -838,14 +838,14 @@ main.auth-page .auth-card {
 main.auth-page .auth-card::before {
   content: "eLibrary";
   align-self: center;
-  padding-left: 2.1rem;
-  min-height: 1.7rem;
-  line-height: 1.7rem;
+  padding-left: 3.4rem;
+  min-height: 2.2rem;
+  line-height: 2.2rem;
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 1.4rem;
   font-weight: 700;
   color: var(--cafe);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='%23f1dfb8' stroke='%236b4311' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z'/%3E%3Cpath d='M12 6v14'/%3E%3C/svg%3E") no-repeat left center / 1.7rem;
+  background: url('/img/logo-libro.png') no-repeat left center / auto 2.2rem;
 }
 
 main.auth-page .auth-card h1 {
