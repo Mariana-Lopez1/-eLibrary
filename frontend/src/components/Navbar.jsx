@@ -18,6 +18,7 @@ export default function Navbar() {
           <>
             <NavLink to="/">Inicio</NavLink>
             <NavLink to="/libros">Libros</NavLink>
+            <NavLink to="/categorias">Categorías</NavLink>
             <NavLink to="/prestamos">Préstamos</NavLink>
             <NavLink to="/usuarios">Usuarios</NavLink>
             <span>Hola, {usuario.nombre}</span>

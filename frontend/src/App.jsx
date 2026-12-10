@@ -13,6 +13,8 @@ import PrestamoForm from './pages/PrestamoForm';
 import PrestamoDetalle from './pages/PrestamoDetalle';
 import Usuarios from './pages/Usuarios';
 import UsuarioForm from './pages/UsuarioForm';
+import Categorias from './pages/Categorias.jsx';
+import CategoriaForm from './pages/CategoriaForm.jsx';
 
 export default function App() {
   return (
@@ -35,6 +37,9 @@ export default function App() {
           <Route path="/usuarios" element={<Usuarios />} />
           <Route path="/usuarios/nuevo" element={<UsuarioForm />} />
           <Route path="/usuarios/:id/editar" element={<UsuarioForm />} />
+          <Route path="/categorias" element={<Categorias />} />
+          <Route path="/categorias/nuevo" element={<CategoriaForm />} />
+          <Route path="/categorias/:id/editar" element={<CategoriaForm />} />
         </Route>
 
         {/* Ruta 404 siempre al final */}
