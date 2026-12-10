@@ -513,9 +513,15 @@ select:focus {
 
 /*PÁGINAS Y BARRAS DE HERRAMIENTAS */
 .page {
-  max-width: 1000px;
+  width: 100%;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 1.5rem 1rem;
+  padding: 1.5rem 2rem;
+}
+
+/* Evita el doble margen*/
+.page .page {
+  padding: 0;
 }
 
 .toolbar {
