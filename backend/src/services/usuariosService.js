@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const httpError = require('../utils/httpError');
 const Usuario = require('../models/Usuario');
@@ -31,6 +32,8 @@ class UsuariosService {
   }
 
   async findOne(id) {
+    validarId(id);
+    
     const usuario = await Usuario.findById(id);
     if (!usuario) throw httpError(404, 'Usuario no encontrado');
     return usuario;
@@ -45,6 +48,8 @@ class UsuariosService {
   }
 
   async update(id, changes) {
+    validarId(id);
+
     if (changes.correo) {
       const existe = await Usuario.findOne({
         correo: changes.correo.toLowerCase(),
@@ -66,11 +71,16 @@ class UsuariosService {
   }
 
   async delete(id) {
-    const enUso = await Prestamo.exists({ usuario: id });
-    if (enUso) {
-      throw httpError(409, 'No se puede eliminar el usuario porque tiene préstamos registrados');
+    validarId(id);
+
+    const prestamos = await Prestamo.countDocuments({ usuario: id });
+    if (prestamos > 0) {
+      throw httpError(
+        409,
+        `No se puede eliminar: el usuario tiene ${prestamos} préstamo(s) registrado(s)`
+      );
     }
-    
+
     const usuario = await Usuario.findByIdAndDelete(id);
     if (!usuario) throw httpError(404, 'Usuario no encontrado');
     return usuario;
