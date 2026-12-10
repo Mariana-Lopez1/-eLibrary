@@ -555,6 +555,40 @@ select:focus {
   cursor: pointer;
 }
 
+/* ========== FOOTER ========== */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.footer {
+  background: var(--cafe-oscuro);
+  color: var(--crema-claro);
+  margin-top: 3rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.footer-marca {
+  font-family: Georgia, serif;
+  font-size: 1.3rem;
+}
+
+.footer p {
+  margin: 0.4rem 0;
+  opacity: 0.85;
+}
+
+.footer-pie {
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+
 /* ========== RESPONSIVE (siempre al final) ========== */
 @media (max-width: 800px) {
   .auth-split {
