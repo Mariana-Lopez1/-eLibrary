@@ -14,12 +14,12 @@ export default function Navbar() {
     <header className="navbar">
       <span className="navbar-brand">eLibrary</span>
       <nav className="navbar-links">
-        <NavLink to="/">Inicio</NavLink>
-
-        <NavLink to="/libros">Libros</NavLink>
         {usuario ? (
           <>
-            <button onClick={cerrarSesion}>Cerrar sesión</button>
+            <NavLink to="/">Inicio</NavLink>
+            <NavLink to="/libros">Libros</NavLink>
+            <span className="navbar-usuario">Hola, {usuario.nombre}</span>
+            <button className="btn-salir" onClick={cerrarSesion}>Cerrar sesión</button>
           </>
         ) : (
           <>
