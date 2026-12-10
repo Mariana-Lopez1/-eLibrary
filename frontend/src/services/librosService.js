@@ -6,6 +6,7 @@ function adaptLibro(l) {
     titulo: l.titulo,
     autor: l.autor,
     isbn: l.isbn,
+    imagen: l.imagen || '',
     anio: l.anio,
     categoriaId: l.categoria?._id ?? l.categoria,
     categoriaNombre: l.categoria?.nombre ?? 'Sin categoría',
