@@ -2,6 +2,7 @@ const mongoose = require('mongoose');
 const httpError = require('../utils/httpError');
 const Libro = require('../models/Libro');
 const Categoria = require('../models/Categoria');
+const Prestamo = require('../models/Prestamo');
 
 function validarId(id) {
   if (!mongoose.isValidObjectId(id)) {
@@ -96,13 +97,18 @@ class LibrosService {
     }
   }
 
-  async delete(id) {
+    async delete(id) {
     validarId(id);
     const libro = await Libro.findById(id);
     if (!libro) throw httpError(404, 'Libro no encontrado');
 
-    // PENDIENTE: cuando exista el modelo Prestamo, aquí se comprobará
-    // que el libro no tenga préstamos y se responderá 409 si los tiene.
+    const prestamos = await Prestamo.countDocuments({ libro: id });
+    if (prestamos > 0) {
+      throw httpError(
+        409,
+        `No se puede eliminar: el libro tiene ${prestamos} préstamo(s) registrado(s)`
+      );
+    }
 
     await libro.deleteOne();
     return libro;

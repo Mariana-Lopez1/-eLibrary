@@ -1,5 +1,5 @@
-import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/useAuth';
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/useAuth";
 
 export default function Navbar() {
   const { usuario, logout } = useAuth();
@@ -7,22 +7,22 @@ export default function Navbar() {
 
   const cerrarSesion = () => {
     logout();
-    navigate('/login');
+    navigate("/login");
   };
 
   return (
     <header className="navbar">
       <span className="navbar-brand">eLibrary</span>
       <nav className="navbar-links">
-        <NavLink to="/">Inicio</NavLink>
-
-        <NavLink to="/libros">Libros</NavLink>
         {usuario ? (
           <>
-          <NavLink to="/prestamos">Préstamos</NavLink>
-          <NavLink to="/usuarios">Usuarios</NavLink>
-          <span>{usuario.nombre}</span>
-          <button onClick={cerrarSesion}>Cerrar sesión</button>
+            <NavLink to="/">Inicio</NavLink>
+            <NavLink to="/libros">Libros</NavLink>
+            <NavLink to="/categorias">Categorías</NavLink>
+            <NavLink to="/prestamos">Préstamos</NavLink>
+            <NavLink to="/usuarios">Usuarios</NavLink>
+            <span>Hola, {usuario.nombre}</span>
+            <button onClick={cerrarSesion}>Cerrar sesión</button>
           </>
         ) : (
           <>

@@ -116,7 +116,7 @@ class PrestamosService {
     return prestamo.populate(POPULATE);
   }
 
-  // PATCH: solo amplía la fecha límite
+  // path para ampliar la fechaa
   async update(id, { fechaLimite }) {
     const prestamo = await Prestamo.findById(id);
     if (!prestamo) throw httpError(404, 'Préstamo no encontrado');
