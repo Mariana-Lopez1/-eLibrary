@@ -16,6 +16,7 @@ const vacio = {
   categoria: '',
   ejemplaresTotales: '',
   ejemplaresDisponibles: '',
+  imagen: '',
 };
 
 // Devuelve un objeto con un mensaje por cada campo inválido
@@ -37,6 +38,9 @@ function validar(v) {
     errores.ejemplaresDisponibles = 'Indica los ejemplares disponibles (0 o más)';
   } else if (Number.isInteger(totales) && disponibles > totales) {
     errores.ejemplaresDisponibles = 'No pueden superar a los ejemplares totales';
+  }
+  if (v.imagen.trim() && !/^https?:\/\/\S+$/.test(v.imagen.trim())) {
+    errores.imagen = 'La imagen debe ser una URL que empiece con http:// o https://';
   }
   return errores;
 }
@@ -67,6 +71,7 @@ export default function LibroForm() {
             categoria: l.categoriaId,
             ejemplaresTotales: String(l.ejemplaresTotales),
             ejemplaresDisponibles: String(l.ejemplaresDisponibles),
+            imagen: l.imagen || '',
           })
         )
       );
@@ -96,6 +101,7 @@ export default function LibroForm() {
       categoria: valores.categoria,
       ejemplaresTotales: Number(valores.ejemplaresTotales),
       ejemplaresDisponibles: Number(valores.ejemplaresDisponibles),
+      imagen: valores.imagen.trim(),
     };
 
     setGuardando(true);
@@ -148,6 +154,23 @@ export default function LibroForm() {
           onChange={handleChange}
           error={errores.ejemplaresDisponibles}
         />
+        <FormField
+          label="URL de la portada (opcional)"
+          name="imagen"
+          type="url"
+          value={valores.imagen}
+          onChange={handleChange}
+          error={errores.imagen}
+        />
+        {valores.imagen.trim() && !errores.imagen && (
+          <img
+            key={valores.imagen}
+            className="portada-preview"
+            src={valores.imagen}
+            alt="Vista previa de la portada"
+            onError={(e) => { e.currentTarget.style.display = 'none'; }}
+          />
+        )}
 
         {errorApi && (
           <div className="error-api">
