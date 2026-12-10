@@ -96,7 +96,7 @@ button:disabled {
   background: #9b1c1c;
 }
 
-/* ========== HOME / HERO ========== */
+/* HOME */
 .hero {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
@@ -167,7 +167,7 @@ button:disabled {
   font-size: 0.9rem;
 }
 
-/* ========== LOGIN / REGISTRO ========== */
+/* LOGIN / REGISTRO  */
 .auth-page {
   display: flex;
   justify-content: center;
@@ -235,7 +235,7 @@ button:disabled {
   box-shadow: 0 10px 30px rgba(74, 45, 11, 0.1);
 }
 
-/* ========== FORMULARIOS ========== */
+/*  FORMULARIOS  */
 .form-field {
   display: flex;
   flex-direction: column;
@@ -317,7 +317,7 @@ select:focus {
 
 /* PRÉSTAMOS */
 
-/* Encabezado: título + filtro + botón */
+/* Encabezado */
 .toolbar h1 {
   margin: 0;
   font-size: 2rem;
@@ -454,6 +454,30 @@ select:focus {
 
 .pagination button:not(:disabled):hover {
   background: var(--crema);
+}
+
+
+/*  USUARIOS  */
+
+/* Subtítulo debajo del título (con el conteo de usuarios) */
+.toolbar p.muted {
+  margin: 0.25rem 0 0;
+}
+
+/* Buscador con lupa */
+.toolbar-actions input[type="search"] {
+  min-width: 280px;
+  padding: 0.55rem 1rem 0.55rem 2.6rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%236b4311' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 0.9rem center / 1.1rem;
+}
+
+/* El nombre (primera columna) un poco más marcado */
+.table td:first-child {
+  font-weight: 600;
 }
 
 /* FORMULARIO DE NUEVO PRÉSTAMO */
@@ -602,7 +626,7 @@ select:focus {
   min-width: 200px;
 }
 
-/* ========== TARJETAS Y CATÁLOGO ========== */
+/* TARJETAS Y CATÁLOGO */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -670,7 +694,7 @@ select:focus {
   min-width: 0;
 }
 
-/* ========== BADGES ========== */
+/* BADGES */
 .badge {
   display: inline-block;
   padding: 0.2rem 0.6rem;
@@ -703,7 +727,7 @@ select:focus {
   color: #fff;
 }
 
-/* ========== ESTADOS Y PAGINACIÓN ========== */
+/* ESTADOS Y PAGINACIÓN  */
 .estado {
   text-align: center;
   padding: 1.5rem 0;
@@ -727,44 +751,7 @@ select:focus {
   cursor: pointer;
 }
 
-/* ========== FOOTER ========== */
-#root {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-main {
-  flex: 1;
-}
-
-.footer {
-  background: var(--cafe-oscuro);
-  color: var(--crema-claro);
-  margin-top: 3rem;
-  padding: 2rem 1.5rem;
-  text-align: center;
-}
-
-.footer-marca {
-  font-family: Georgia, serif;
-  font-size: 1.3rem;
-}
-
-.footer p {
-  margin: 0.4rem 0;
-  opacity: 0.85;
-}
-
-.footer-pie {
-  font-size: 0.85rem;
-  opacity: 0.6;
-}
-
-/* ==========================================================
-   LOGIN / REGISTRO  (solo CSS, el JSX no se toca)
-   Pegar AL FINAL de index.css
-   ========================================================== */
+/* LOGIN / REGISTRO  */
 
 /* ---------- Estructura: imagen a la izquierda, formulario a la derecha ---------- */
 main.auth-page {
@@ -818,7 +805,7 @@ main.auth-page::after {
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
 }
 
-/* ---------- Tarjeta del formulario ---------- */
+/* Tarjeta del formulario  */
 main.auth-page .auth-card {
   grid-column: 2;
   grid-row: 1;
@@ -940,6 +927,40 @@ main.auth-page .auth-card p.form-error {
   text-align: left;
 }
 
+/*  FOOTER  */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.footer {
+  background: var(--cafe-oscuro);
+  color: var(--crema-claro);
+  margin-top: 3rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.footer-marca {
+  font-family: Georgia, serif;
+  font-size: 1.3rem;
+}
+
+.footer p {
+  margin: 0.4rem 0;
+  opacity: 0.85;
+}
+
+.footer-pie {
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+
 
 /* ========== RESPONSIVE (siempre al final) ========== */
 @media (max-width: 800px) {
@@ -998,5 +1019,12 @@ main.auth-page .auth-card p.form-error {
   main.auth-page .auth-card {
     grid-column: 1;
     margin: 2rem 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .toolbar-actions input[type="search"] {
+    min-width: 0;
+    flex: 1;
   }
 }
