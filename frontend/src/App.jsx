@@ -11,6 +11,7 @@ import PrestamoDetalle from './pages/PrestamoDetalle';
 import Usuarios from './pages/Usuarios';
 import UsuarioForm from './pages/UsuarioForm';
 import LibroDetalle from './pages/LibroDetalle.jsx';
+import LibroForm from './pages/LibroForm.jsx';
 
 export default function App() {
   return (
@@ -28,6 +29,8 @@ export default function App() {
         <Route path="/usuarios/nuevo" element={<UsuarioForm />} />
         <Route path="/usuarios/:id/editar" element={<UsuarioForm />} />
         <Route path="/libros/:id" element={<LibroDetalle />} />
+        <Route path="/libros/nuevo" element={<LibroForm />} />
+        <Route path="/libros/:id/editar" element={<LibroForm />} /> 
       </Route>
     </Routes>
   );
