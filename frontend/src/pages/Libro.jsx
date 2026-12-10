@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'react';
-import { getLibros } from '../services/librosService.js';
-import { getCategorias } from '../services/categoriasService.js';
-import LibroCard from '../components/LibroCard.jsx';
-import Pagination from '../components/Pagination.jsx';
-import Loader from '../components/Loader.jsx';
-import ErrorMessage from '../components/ErrorMessage.jsx';
-import EmptyState from '../components/EmptyState.jsx';
+import { useEffect, useState } from "react";
+import { getLibros } from "../services/librosService.js";
+import { getCategorias } from "../services/categoriasService.js";
+import LibroCard from "../components/LibroCard.jsx";
+import Pagination from "../components/Pagination.jsx";
+import Loader from "../components/Loader.jsx";
+import ErrorMessage from "../components/ErrorMessage.jsx";
+import EmptyState from "../components/EmptyState.jsx";
+import { Link } from "react-router-dom";
 
 export default function Libros() {
   const [libros, setLibros] = useState([]);
@@ -14,13 +15,19 @@ export default function Libros() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const [busqueda, setBusqueda] = useState('');
-  const [filtros, setFiltros] = useState({ search: '', categoria: '', disponible: '' });
+  const [busqueda, setBusqueda] = useState("");
+  const [filtros, setFiltros] = useState({
+    search: "",
+    categoria: "",
+    disponible: "",
+  });
   const [page, setPage] = useState(1);
 
   // Las categorías se cargan una sola vez, para el select del filtro
   useEffect(() => {
-    getCategorias().then(setCategorias).catch(() => setCategorias([]));
+    getCategorias()
+      .then(setCategorias)
+      .catch(() => setCategorias([]));
   }, []);
 
   // Los libros se piden cada vez que cambian los filtros o la página
@@ -49,7 +56,12 @@ export default function Libros() {
 
   return (
     <section>
-      <h1>Libros</h1>
+      <div className="encabezado">
+        <h1>Libros</h1>
+        <Link to="/libros/nuevo" className="btn">
+          Nuevo libro
+        </Link>
+      </div>
 
       <form className="filtros" onSubmit={handleBuscar}>
         <input
@@ -58,18 +70,28 @@ export default function Libros() {
           value={busqueda}
           onChange={(e) => setBusqueda(e.target.value)}
         />
-        <select value={filtros.categoria} onChange={(e) => handleFiltro('categoria', e.target.value)}>
+        <select
+          value={filtros.categoria}
+          onChange={(e) => handleFiltro("categoria", e.target.value)}
+        >
           <option value="">Todas las categorías</option>
           {categorias.map((c) => (
-            <option key={c.id} value={c.id}>{c.nombre}</option>
+            <option key={c.id} value={c.id}>
+              {c.nombre}
+            </option>
           ))}
         </select>
-        <select value={filtros.disponible} onChange={(e) => handleFiltro('disponible', e.target.value)}>
+        <select
+          value={filtros.disponible}
+          onChange={(e) => handleFiltro("disponible", e.target.value)}
+        >
           <option value="">Todos</option>
           <option value="true">Disponibles</option>
           <option value="false">Agotados</option>
         </select>
-        <button type="submit" className="btn">Buscar</button>
+        <button type="submit" className="btn">
+          Buscar
+        </button>
       </form>
 
       {loading && <Loader />}
@@ -86,7 +108,11 @@ export default function Libros() {
               <LibroCard key={libro.id} libro={libro} />
             ))}
           </div>
-          <Pagination page={page} totalPages={paginacion.totalPages} onChange={setPage} />
+          <Pagination
+            page={page}
+            totalPages={paginacion.totalPages}
+            onChange={setPage}
+          />
         </>
       )}
     </section>
