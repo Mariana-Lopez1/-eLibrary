@@ -1,9 +1,13 @@
 const dns = require('dns');
 dns.setServers(['8.8.8.8', '1.1.1.1']);
+
 require('dotenv').config();
 const mongoose = require('mongoose');
+const bcrypt = require('bcryptjs');
 const Categoria = require('../models/Categoria');
 const Libro = require('../models/Libro');
+const Usuario = require('../models/Usuario');
+const Prestamo = require('../models/Prestamo');
 
 const categorias = [
   { nombre: 'Novela', descripcion: 'Libros de narrativa' },
@@ -13,7 +17,7 @@ const categorias = [
   { nombre: 'Infantil y juvenil', descripcion: 'Lecturas para niños y jóvenes' },
 ];
 
-// Orden de cada fila: título, autor, año, categoría, ejemplares totales, ejemplares disponibles
+// título, autor, año, categoría, ejemplares totales, ejemplares disponibles
 const libros = [
   ['Cien años de soledad', 'Gabriel García Márquez', 1967, 'Novela', 4, 3],
   ['El amor en los tiempos del cólera', 'Gabriel García Márquez', 1985, 'Novela', 3, 3],
@@ -35,17 +39,35 @@ const libros = [
   ['Harry Potter y la piedra filosofal', 'J. K. Rowling', 1997, 'Infantil y juvenil', 5, 2],
 ];
 
+// Usuarios de prueba (la contraseña se cifra aquí, una sola vez)
+const usuariosDemo = [
+  { nombre: 'Usuario Demo', correo: 'demo@elibrary.com', password: 'demo1234' },
+  { nombre: 'Lector Ejemplo', correo: 'lector@elibrary.com', password: 'lector1234' },
+];
+
+const dias = (n) => new Date(Date.now() + n * 24 * 60 * 60 * 1000);
+
+// título, índice del usuario, días del préstamo, días del límite, días de devolución (null si no se ha devuelto)
+const prestamos = [
+  ['Cien años de soledad', 0, -3, 4, null],
+  ['Dune', 0, -2, 5, null],
+  ['Dune', 1, -20, -6, null], // vencido: la fecha límite ya pasó
+  ['Pedro Páramo', 1, -1, 6, null],
+  ['El principito', 0, -15, -1, -3], // ya devuelto
+  ['Fahrenheit 451', 1, -4, 3, null],
+];
+
 async function seed() {
   await mongoose.connect(process.env.MONGODB_URI);
   console.log('Conectado a MongoDB');
 
-  // Se borran los datos anteriores para poder correr el seed varias veces sin duplicar
+  // Se limpian libros, categorías y préstamos para poder correr el seed varias veces.
+  // Los usuarios NO se borran: así no se pierden las cuentas que ya se registraron.
+  await Prestamo.deleteMany({});
   await Libro.deleteMany({});
   await Categoria.deleteMany({});
 
   const categoriasCreadas = await Categoria.insertMany(categorias);
-
-  // Diccionario { 'Novela': id, 'Historia': id, ... }
   const idPorNombre = {};
   categoriasCreadas.forEach((c) => {
     idPorNombre[c.nombre] = c._id;
@@ -55,16 +77,57 @@ async function seed() {
     titulo,
     autor,
     anio,
-    // ISBN ficticios, solo para datos de prueba
-    isbn: `978-00000${String(i + 1).padStart(5, '0')}`,
+    isbn: `978-00000${String(i + 1).padStart(5, '0')}`, // ISBN ficticios para pruebas
     categoria: idPorNombre[categoria],
     ejemplaresTotales: totales,
     ejemplaresDisponibles: disponibles,
   }));
+  const librosCreados = await Libro.insertMany(documentos);
 
-  await Libro.insertMany(documentos);
+  // Usuarios de prueba: se crean solo si no existen
+  const usuarios = [];
+  for (const u of usuariosDemo) {
+    let usuario = await Usuario.findOne({ correo: u.correo });
+    if (!usuario) {
+      usuario = await Usuario.create({
+        nombre: u.nombre,
+        correo: u.correo,
+        password: await bcrypt.hash(u.password, 10),
+      });
+    }
+    usuarios.push(usuario);
+  }
 
-  console.log(`Se cargaron ${categoriasCreadas.length} categorías y ${documentos.length} libros`);
+  const libroPorTitulo = {};
+  librosCreados.forEach((l) => {
+    libroPorTitulo[l.titulo] = l;
+  });
+
+  const prestamosDocs = prestamos.map(([titulo, iUsuario, dPrestamo, dLimite, dDevolucion]) => ({
+    libro: libroPorTitulo[titulo]._id,
+    usuario: usuarios[iUsuario]._id,
+    fechaPrestamo: dias(dPrestamo),
+    fechaLimite: dias(dLimite),
+    fechaDevolucion: dDevolucion === null ? null : dias(dDevolucion),
+    estado: dDevolucion === null ? 'activo' : 'devuelto',
+  }));
+  await Prestamo.insertMany(prestamosDocs);
+
+  // Los libros con préstamos pendientes quedan con ejemplares disponibles coherentes
+  for (const libro of librosCreados) {
+    const tienePrestamos = prestamosDocs.some((p) => String(p.libro) === String(libro._id));
+    if (!tienePrestamos) continue;
+    const pendientes = prestamosDocs.filter(
+      (p) => String(p.libro) === String(libro._id) && p.estado === 'activo'
+    ).length;
+    libro.ejemplaresDisponibles = libro.ejemplaresTotales - pendientes;
+    await libro.save();
+  }
+
+  console.log(
+    `Se cargaron ${categoriasCreadas.length} categorías, ${documentos.length} libros y ${prestamosDocs.length} préstamos`
+  );
+  console.log('Usuario de prueba: demo@elibrary.com / demo1234');
 }
 
 seed()
