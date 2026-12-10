@@ -315,6 +315,178 @@ select:focus {
   border-color: var(--cafe);
 }
 
+/* PRÉSTAMOS */
+
+/* Encabezado: título + filtro + botón */
+.toolbar h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.toolbar-actions select {
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+  background: white;
+  color: var(--cafe-oscuro);
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+
+/* Tabla dentro de una tarjeta */
+.table-wrap {
+  background: white;
+  border: 1px solid var(--color-borde);
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(74, 45, 11, 0.08);
+}
+
+.table-wrap .table {
+  background: white;
+}
+
+.table th {
+  padding: 0.9rem 1rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 0.85rem 1rem;
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Estados: etiqueta suave con puntito */
+.badge-activo,
+.badge-vencido,
+.badge-devuelto {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.badge-activo::before,
+.badge-vencido::before,
+.badge-devuelto::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge-activo {
+  background: #dff3e4;
+  color: #1d6b32;
+}
+
+.badge-vencido {
+  background: #fbe0e0;
+  color: #9b1c1c;
+}
+
+.badge-devuelto {
+  background: #e3e8ec;
+  color: #455a64;
+}
+
+/* Acciones de cada fila (arregla que la celda se rompa por el flex) */
+.table td.row-actions {
+  display: table-cell;
+  white-space: nowrap;
+}
+
+.row-actions a,
+.row-actions button {
+  display: inline-block;
+  margin-right: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cafe-oscuro);
+  font-size: 0.85rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.row-actions a:hover {
+  background: var(--crema);
+}
+
+/* Botón principal de la fila (Devolver / Editar) */
+.row-actions button:not(.danger) {
+  background: var(--verde);
+  border-color: var(--verde);
+  color: var(--crema-claro);
+}
+
+.row-actions button:not(.danger):hover {
+  background: #2b453a;
+}
+
+/* Eliminar */
+.row-actions button.danger {
+  background: transparent;
+  border-color: #e2b9b9;
+  color: #9b1c1c;
+}
+
+.row-actions button.danger:hover {
+  background: #fbe0e0;
+}
+
+/* Paginación */
+.pagination button {
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+  background: white;
+  color: var(--cafe-oscuro);
+  padding: 0.4rem 1rem;
+}
+
+.pagination button:not(:disabled):hover {
+  background: var(--crema);
+}
+
+/* FORMULARIO DE NUEVO PRÉSTAMO */
+.page > .auth-card {
+  max-width: 520px;
+  margin: 0;
+  padding: 1.75rem;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(74, 45, 11, 0.08);
+}
+
+.page > .auth-card h1 {
+  margin: 0;
+}
+
+.page > .auth-card .form-field {
+  font-weight: 600;
+}
+
+.page > .auth-card select,
+.page > .auth-card input {
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  background: var(--crema-claro);
+  font-weight: 400;
+}
+
+.page > .auth-card > a {
+  align-self: flex-start;
+  color: var(--cafe);
+}
+
 /*PÁGINAS Y BARRAS DE HERRAMIENTAS */
 .page {
   max-width: 1000px;
