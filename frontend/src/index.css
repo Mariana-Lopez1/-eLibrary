@@ -26,7 +26,7 @@ h3,
   font-family: Georgia, 'Times New Roman', serif;
 }
 
-/* NAVBAR */
+/* ========== NAVBAR ========== */
 .navbar {
   background: var(--cafe);
   color: var(--crema-claro);
@@ -68,7 +68,7 @@ h3,
   cursor: pointer;
 }
 
-/* BOTONES */
+/* ========== BOTONES ========== */
 .btn,
 .auth-card button[type="submit"] {
   background: var(--verde);
@@ -87,7 +87,87 @@ button:disabled {
   cursor: not-allowed;
 }
 
-/* LOGIN, REGISTRO Y FORMULARIOS */
+.btn-claro {
+  background: var(--crema-claro);
+  color: var(--cafe-oscuro);
+}
+
+.btn-peligro {
+  background: #9b1c1c;
+}
+
+/* ========== HOME / HERO ========== */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  padding: 3rem 2rem 4rem;
+  background: var(--cafe);
+  color: var(--crema-claro);
+  border-radius: 0 0 40px 40px;
+}
+
+.hero-etiqueta {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.1;
+  margin: 0 0 1rem;
+}
+
+.hero p {
+  max-width: 460px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.hero-img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  background: var(--cafe-oscuro);
+}
+
+/* Resumen (tarjetas con números) */
+.resumen {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: -2.5rem;
+}
+
+.resumen-item {
+  background: white;
+  border: 1px solid var(--color-borde);
+  border-radius: 16px;
+  padding: 1.2rem;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(74, 45, 11, 0.1);
+}
+
+.resumen-item strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  color: var(--cafe);
+}
+
+.resumen-item span {
+  color: #5b6673;
+  font-size: 0.9rem;
+}
+
+/* ========== LOGIN / REGISTRO ========== */
 .auth-page {
   display: flex;
   justify-content: center;
@@ -113,6 +193,49 @@ button:disabled {
   cursor: pointer;
 }
 
+/* Login / registro con imagen a un lado */
+.auth-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 70px); /* resta la altura del navbar */
+}
+
+.auth-imagen {
+  display: flex;
+  align-items: flex-end;
+  padding: 2rem;
+  background-color: var(--cafe-oscuro);
+  background-image:
+    linear-gradient(to top, rgba(74, 45, 11, 0.85), rgba(74, 45, 11, 0.2)),
+    url('/login-libros.jpg');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: var(--crema-claro);
+}
+
+.auth-imagen-texto h2 {
+  font-size: 2rem;
+  margin: 0 0 0.5rem;
+}
+
+.auth-imagen-texto p {
+  font-style: italic;
+  opacity: 0.9;
+}
+
+.auth-lado-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.auth-lado-form .auth-card {
+  box-shadow: 0 10px 30px rgba(74, 45, 11, 0.1);
+}
+
+/* ========== FORMULARIOS ========== */
 .form-field {
   display: flex;
   flex-direction: column;
@@ -144,7 +267,55 @@ button:disabled {
   border-radius: 4px;
 }
 
-/* PÁGINAS Y BARRAS DE HERRAMIENTAS */
+.formulario {
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.campo label {
+  font-weight: bold;
+}
+
+.campo input,
+.campo select {
+  padding: 0.5rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.campo-error {
+  color: #9b1c1c;
+}
+
+.error-api {
+  background: #fbe0e0;
+  color: #9b1c1c;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+}
+
+.error-api ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--cafe);
+  border-color: var(--cafe);
+}
+
+/*PÁGINAS Y BARRAS DE HERRAMIENTAS */
 .page {
   max-width: 1000px;
   margin: 0 auto;
@@ -171,6 +342,20 @@ button:disabled {
 .toolbar-actions select {
   padding: 0.5rem;
   font-size: 1rem;
+}
+
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.acciones {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
 }
 
 /* TABLAS */
@@ -224,7 +409,7 @@ button:disabled {
   font-size: 1.1rem;
 }
 
-/* FILTROS Y TARJETAS (catálogo) */
+/* FILTROS  */
 .filtros {
   display: flex;
   flex-wrap: wrap;
@@ -245,10 +430,10 @@ button:disabled {
   min-width: 200px;
 }
 
-/*tarjetas*/
+/* ========== TARJETAS Y CATÁLOGO ========== */
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 1rem;
 }
 
@@ -263,6 +448,15 @@ button:disabled {
   margin: 0 0 0.25rem;
 }
 
+.card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card h3 a:hover {
+  text-decoration: underline;
+}
+
 .card p {
   margin: 0.25rem 0;
 }
@@ -272,7 +466,39 @@ button:disabled {
   font-size: 0.9rem;
 }
 
-/* BADGES */
+/* Tarjeta de libro con portada */
+.libro-card {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.libro-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(74, 45, 11, 0.15);
+}
+
+.portada {
+  flex-shrink: 0;
+  width: 64px;
+  height: 90px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--cafe), var(--cafe-oscuro));
+  color: var(--crema-claro);
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  border-radius: 4px 10px 10px 4px;
+  border-left: 6px solid var(--verde);
+  box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+.libro-info {
+  min-width: 0;
+}
+
+/* ========== BADGES ========== */
 .badge {
   display: inline-block;
   padding: 0.2rem 0.6rem;
@@ -305,7 +531,7 @@ button:disabled {
   color: #fff;
 }
 
-/* ESTADOS Y PAGINACIÓN */
+/* ========== ESTADOS Y PAGINACIÓN ========== */
 .estado {
   text-align: center;
   padding: 1.5rem 0;
@@ -329,7 +555,33 @@ button:disabled {
   cursor: pointer;
 }
 
-/* RESPONSIVE */
+/* ========== RESPONSIVE (siempre al final) ========== */
+@media (max-width: 800px) {
+  .auth-split {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-imagen {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 2rem 1rem 3rem;
+  }
+
+  .hero-img {
+    height: 220px;
+  }
+
+  .resumen {
+    grid-template-columns: 1fr;
+    margin-top: 1rem;
+  }
+}
+
 @media (max-width: 600px) {
   .container {
     padding: 0.75rem;
@@ -345,19 +597,3 @@ button:disabled {
     align-items: stretch;
   }
 }
-.pagination { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1.5rem; }
-.btn:disabled { opacity: 0.5; cursor: not-allowed; }
-
-.acciones { display: flex; gap: 0.75rem; margin-top: 1.25rem; }
-.btn-peligro { background: #9b1c1c; }
-.card h3 a { color: inherit; text-decoration: none; }
-.card h3 a:hover { text-decoration: underline; }
-
-.formulario { max-width: 520px; display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
-.campo { display: flex; flex-direction: column; gap: 0.25rem; }
-.campo label { font-weight: bold; }
-.campo input, .campo select { padding: 0.5rem; border: 1px solid var(--color-borde); border-radius: 6px; font-size: 1rem; }
-.campo-error { color: #9b1c1c; }
-.error-api { background: #fbe0e0; color: #9b1c1c; border-radius: 6px; padding: 0.75rem 1rem; }
-.error-api ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
-.encabezado { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
